@@ -1,0 +1,38 @@
+body{
+
+background:#f5f5f5;
+
+font-family:Arial;
+
+}
+
+.container{
+
+width:700px;
+
+margin:80px auto;
+
+background:white;
+
+padding:40px;
+
+border-radius:10px;
+
+box-shadow:0 5px 25px rgba(0,0,0,.08);
+
+}
+
+h1{
+
+margin-top:0;
+
+}
+
+button{
+
+padding:12px 28px;
+
+cursor:pointer;
+
+}
+

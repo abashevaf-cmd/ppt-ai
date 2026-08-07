@@ -1,0 +1,90 @@
+<!DOCTYPE html>
+<html lang="ru">
+
+<head>
+
+    <meta charset="UTF-8">
+
+    <title>PPT AI</title>
+
+    <link rel="stylesheet" href="/static/style.css">
+
+</head>
+
+<body>
+
+<div class="container">
+
+    <h1>PPT AI</h1>
+
+    <p>
+        Конвертация изображения в PowerPoint
+    </p>
+
+    <form id="uploadForm">
+
+        <input
+                id="file"
+                type="file"
+                accept=".png,.jpg,.jpeg,.pdf"
+        >
+
+        <br><br>
+
+        <button type="submit">
+
+            Загрузить
+
+        </button>
+
+    </form>
+
+    <br>
+
+    <pre id="result"></pre>
+
+</div>
+
+<script>
+
+const form=document.getElementById("uploadForm");
+
+form.addEventListener("submit",async(e)=>{
+
+e.preventDefault();
+
+const file=document.getElementById("file").files[0];
+
+if(!file){
+
+alert("Выберите файл");
+
+return;
+
+}
+
+const data=new FormData();
+
+data.append("file",file);
+
+const response=await fetch("/api/upload",{
+
+method:"POST",
+
+body:data
+
+});
+
+const json=await response.json();
+
+document.getElementById("result").textContent=
+
+JSON.stringify(json,null,4);
+
+});
+
+</script>
+<script src="/static/app.js"></script>
+</body>
+
+</html>
